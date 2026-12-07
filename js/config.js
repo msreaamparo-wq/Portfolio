@@ -1,20 +1,104 @@
 window.REA = window.REA || {};
-REA.config = {name:'Rea Amparo',github:'https://github.com/msreaamparo-wq',githubProfileUrl:'https://github.com/msreaamparo-wq',githubUser:'msreaamparo-wq',email:'',fallbackRepoCount:8};
+REA.config = {
+  name: 'Chelsea Kate Casing',
+  github: '',
+  githubProfileUrl: '',
+  githubUser: '',
+  email: 'chelseakatecasing@gmail.com',
+  fallbackRepoCount: 0
+};
+
 REA.projects = [
-{id:'trace',index:'01',title:'TRACE — SSG Attendance',status:'Prototype',statusKind:'Stage',short:'Event check-in without the paper list.',desc:'A Flutter attendance system for student-organisation events, with QR check-in, event management, role-based access and location verification.',tech:['Flutter','Dart','Firebase','Provider','QR scanning','Geolocator','Hive'],repo:null,repoLabel:'Source repository is private',demo:null,accent:'#d89b3c',problem:'Keeping event attendance and event records organised.',purpose:'TRACE (Tracking & Recording Attendance) brings event management, QR check-in and location verification into one mobile workflow.',build:['Create and manage campus events','QR-code attendance scanning and student lookup','Role-based access for students, officers and admins','Location checks and attendance summaries'],current:'Academic application prototype. It is not presented as a deployed production system.',shots:[]},
-{id:'causevia',index:'02',title:'CauseVia — Alumni Fundraising',status:'Development build',statusKind:'Stage',short:'A clearer way for alumni to support school initiatives.',desc:'A PHP and PostgreSQL-based alumni fundraising platform that brings school initiatives, project donations, and giving records into one place.',tech:['PHP','PostgreSQL','HTML','CSS','JavaScript','PDO'],repo:null,repoLabel:'Source repository is not publicly linked',demo:null,accent:'#75162D',problem:'School and community initiatives need a clear way to present funding needs and keep contribution records organised.',purpose:'CauseVia connects alumni with school-related initiatives through project fundraising and general donations, while giving organizers and administrators tools to manage the fundraising workflow.',build:['Display active campaigns with target amounts and funding progress','Allow alumni to register, sign in, and submit project or general donations','Record payment method, transaction reference, and proof of payment for review','Let organizers create and manage fundraising projects','Give administrators tools to review donations and update project totals'],current:'The saved project code includes the landing page and the core alumni, organizer, and administrator workflows. Public deployment and actual funds raised are not confirmed.',shots:[]},
-{id:'kwarta',index:'03',title:'Kwarta Budget Tracker',status:'Android + web',statusKind:'Build',short:'A budget tracker that keeps working offline.',desc:'A phone-first budget tracker for recording income and expenses in Philippine pesos, saving locally first and syncing with Supabase when a connection returns.',tech:['Flutter','Dart','SQLite','Supabase','React','TypeScript','IndexedDB'],repo:'https://github.com/msreaamparo-wq/kwata_budget',repoLabel:'View source',demo:null,accent:'#d89b3c',problem:'Recording spending should not stop just because the connection does.',purpose:'Kwarta stores transactions and monthly budgets on the device first, then syncs pending records to Supabase when online.',build:['Record income and expenses in Philippine pesos','Save transactions locally with SQLite','Track monthly budgets and category totals','Sync pending data with Supabase when internet is available','Includes a React and TypeScript browser version using IndexedDB'],current:'The first sign-in or account creation needs internet. After initial setup, records can be added and viewed offline.',shots:[]},
-{id:'gnlr',index:'04',title:'Gender-Neutral Language Recognizer',status:'Web tool',statusKind:'Build',short:'A second look at gendered wording.',desc:'A Flask web application that scans text for configured gender-specific terms and suggests gender-neutral alternatives using Finite State Automata.',tech:['Python','Flask','Finite State Automata','HTML','CSS','python-docx','pypdf'],repo:null,repoLabel:'Source repository is private',demo:'https://rea-gender-neutral-language-recogni.vercel.app',accent:'#ece4d4',problem:'Finding gender-specific terms in text and documents.',purpose:'The tool checks text against a configured term list and offers alternatives where they are available.',build:['Paste text directly or upload TXT, DOCX and text-based PDF files','Recognise configured terms and phrases','Suggest neutral alternatives','Generate a simple analysis report'],current:'A language-review aid. Results depend on the configured terms and matching rules; it does not judge the full context of a document.',shots:[]},
-{id:'cacao',index:'05',title:'Cacao Vision',status:'Research in progress',statusKind:'Stage',short:'Computer vision research for cacao pods.',desc:'A thesis project exploring CNN-based classification of Black Pod Rot severity in cacao pods, with Bayesian hyperparameter optimization.',tech:['Python','CNNs','Bayesian HPO','Flutter','TensorFlow Lite','Roboflow'],repo:null,repoLabel:'Research repository is private',demo:null,accent:'#c4452d',problem:'Estimating visible Black Pod Rot severity from cacao pod images.',purpose:'The research compares a baseline CNN with a Bayesian hyperparameter-optimized CNN for Low, Moderate and Severe severity classes.',build:['Collect and label cacao pod images','Train a baseline CNN','Tune CNN hyperparameters with Bayesian optimization','Compare model performance on the same test data','Develop a Flutter app as the mobile interface'],current:'Research and model integration are still in progress. The app should not be treated as a validated diagnostic tool, and no accuracy result is claimed here.',shots:[]},
-{id:'cosmo',index:'06',title:'COSMOS — Memory Gallery',status:'Prototype · not yet verified',statusKind:'Stage',short:'A little universe for family photos.',desc:'A child-friendly photo memory gallery concept for Android and Chrome. Photos become stars, albums become planets, with optional parent-controlled cloud backup.',tech:['Flutter','Dart','Riverpod','GoRouter','SQLite','IndexedDB','Supabase'],repo:'https://github.com/msreaamparo-wq/cosmo',repoLabel:'View source',demo:null,accent:'#b9a98c',problem:'Keeping family photos and memories in a space that feels easy and fun to explore.',purpose:'COSMOS organises photos into albums (planets), with a timeline, favourites and optional parent-controlled cloud sync.',build:['Photo gallery with search, sorting and filters','Albums, favourites and a memory timeline','Local SQLite storage on Android and IndexedDB-backed storage on Chrome','Optional Supabase backup with account and access controls'],current:'The repository README states that the app has not yet been compiled, analysed or run end-to-end. Database and cloud setup still need validation.',shots:[]},
-{id:'archive',index:'07',title:'Our Little Archive',status:'Side project',statusKind:'Type',short:'A shared journal for photos, dates and places.',desc:'A small shared memory journal concept for photos, dates, notes and meaningful locations.',tech:['Flutter','Dart','Supabase','OpenStreetMap'],repo:null,repoLabel:'Source repository is private',demo:null,accent:'#b9a98c',problem:'Keeping little memories, notes and places together.',purpose:'A shared journal for saving photos, dates, notes and locations that matter.',build:['Photo and date entries','Notes attached to memories','Map-based place context with OpenStreetMap'],current:'Side project. Source is private.',shots:[]},
-{id:'void',index:'08',title:'Void Experience',status:'Visual experiment',statusKind:'Type',short:'A simulated terminal-style screen.',desc:'A browser-only visual experiment that imitates a dramatic hacked-screen effect for presentation. It does not access a device or user data.',tech:['HTML','CSS','JavaScript'],repo:null,repoLabel:'Source repository is private',demo:null,accent:'#c4452d',problem:'Exploring theatrical, terminal-style web visuals.',purpose:'A simulated browser effect built for visual presentation only.',build:['Animated terminal-style interface','Glitch and transition effects','Browser-only visual simulation; no device or data access'],current:'Visual experiment. It is not a real hacking tool.',shots:[]}
+  {
+    id: 'cacao',
+    index: '01',
+    title: 'Cacao Black Pod Rot Severity Classification',
+    status: 'Ongoing team thesis',
+    statusKind: 'Research',
+    short: 'A research project on visible cacao pod disease severity.',
+    desc: 'A group thesis project developing and evaluating a Convolutional Neural Network approach for classifying Black Pod Rot severity in cacao pods.',
+    tech: ['CNN', 'Bayesian HPO', 'Python', 'Flutter'],
+    repo: null,
+    repoLabel: 'Group research project',
+    demo: null,
+    accent: '#c4452d',
+    problem: 'Black Pod Rot can seriously affect cacao production. The research focuses on classifying visible symptoms into useful severity categories.',
+    purpose: 'The study compares a baseline CNN with a Bayesian hyperparameter-optimized CNN using Low, Moderate, and Severe severity classes.',
+    build: [
+      'Collaborative thesis research focused on Black Pod Rot in cacao pods',
+      'Research documentation and organization of study materials',
+      'Severity categories include Low, Moderate, and Severe',
+      'The study evaluates a baseline CNN against a Bayesian-optimized CNN'
+    ],
+    current: 'This is ongoing group research. Final model results and evaluation have not yet been established.',
+    shots: []
+  },
+  {
+    id: 'gnlr',
+    index: '02',
+    title: 'Gender-Neutral Language Recognizer',
+    status: 'Academic group project',
+    statusKind: 'Project',
+    short: 'A language tool that helps identify gender-specific wording.',
+    desc: 'A group project exploring a web-based tool that checks text for configured gender-specific terms and offers gender-neutral alternatives.',
+    tech: ['Python', 'Flask', 'Finite State Automata', 'HTML', 'CSS'],
+    repo: null,
+    repoLabel: 'Academic group project',
+    demo: null,
+    accent: '#ece4d4',
+    problem: 'Gender-specific wording can appear in documents and written communication, and may be overlooked during editing.',
+    purpose: 'The project explores how configured terms and matching rules can help users notice gendered language and consider neutral alternatives.',
+    build: [
+      'Review text for configured gender-specific terms',
+      'Identify matching words and phrases',
+      'Present suggested gender-neutral alternatives where available',
+      'Support more inclusive document review'
+    ],
+    current: 'Academic group project. Individual technical responsibilities are not specified in this portfolio.',
+    shots: []
+  },
+  {
+    id: 'void',
+    index: '03',
+    title: 'Food Services and Hospitality Website',
+    status: 'Class group assignment',
+    statusKind: 'Coursework',
+    short: 'A website project focused on local hospitality services.',
+    desc: 'A class website project focused on Food Services and Hospitality in Guindulman, with attention to presenting local services and organizing useful website information.',
+    tech: ['Research', 'Document analysis', 'Content organization'],
+    repo: null,
+    repoLabel: 'Class group assignment',
+    demo: null,
+    accent: '#d89b3c',
+    problem: 'Visitors need clear and organized information when exploring food, accommodation, and hospitality services in a local area.',
+    purpose: 'The project explores how a website can present local food and hospitality information in an accessible format.',
+    build: [
+      'Document analysis and organization of project information',
+      'Support the team by keeping content and requirements clear',
+      'Focus on Food Services and Hospitality in Guindulman',
+      'Contribute to a structured class website project'
+    ],
+    current: 'Course group assignment. Chelsea’s recorded role for this task is document analyst.',
+    shots: []
+  }
 ];
-REA.extraScreens=[{id:'identity',title:'Developer identity',kind:'identity'},{id:'code',title:'Code experiments',kind:'code'}];
-REA.toolkit=[
-{name:'Languages',items:['Dart','Python','JavaScript','TypeScript','PHP','HTML','CSS','SQL']},
-{name:'Mobile and interface development',items:['Flutter','React','Flask','Vite','Three.js','GSAP','Tailwind CSS']},
-{name:'Data and backend',items:['Firebase','Supabase','SQLite','PostgreSQL','IndexedDB','REST APIs']},
-{name:'Machine learning and research',items:['PyTorch','TensorFlow Lite','CNNs','Bayesian hyperparameter optimization','Roboflow','Google Colab']},
-{name:'Developer tools',items:['Git','GitHub','VS Code','Android Studio','Figma','GitHub Pages','Vercel']}
+
+REA.extraScreens = [
+  { id: 'identity', title: 'Academic profile', kind: 'identity' },
+  { id: 'code', title: 'Learning and project work', kind: 'code' }
+];
+
+REA.toolkit = [
+  {
+    name: 'Research and documentation',
+    items: ['Research documentation', 'Document analysis', 'Information organization', 'Academic writing']
+  },
+  {
+    name: 'Collaboration',
+    items: ['Team communication', 'Task coordination', 'Content review', 'Presentation preparation']
+  },
+  {
+    name: 'Currently learning',
+    items: ['HTML', 'CSS', 'JavaScript', 'Web development']
+  }
 ];
