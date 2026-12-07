@@ -1,20 +1,17 @@
-/* Portfolio layer: renders real content, the reveal sequence, project gallery, case studies, nav. */
+/* Portfolio layer: renders project cards, case studies, timeline, and navigation. */
 (function () {
   var R = window.REA, U = R.utils, P = R.portfolio = {}, html = document.documentElement, calm = U.reducedMotion();
   var $ = U.$, $$ = U.$$, E = U.el, esc = U.escape, cfg = R.config, projects = R.projects, revealed = false;
-  var rail, panels = [], constel, chapterPrev, chapterView, chapterIdx = -1, chapterCanvas;
+  var rail, panels = [];
 
   var CHAPTERS = [
-    { k: 'Foundation', t: 'Computer Science', art: 'code', d: 'I learn by breaking a problem down, building a version I can test, and improving what does not work.' },
-    { k: 'Mobile', t: 'Apps and event tools', art: 'trace', d: 'TRACE is a Flutter attendance prototype with event management, QR check-in, role-based access and location verification.' },
-    { k: 'Offline-first', t: 'Kwarta Budget Tracker', art: 'kwarta', d: 'Kwarta saves budget records locally first, then syncs with Supabase when the connection returns.' },
-    { k: 'Web', t: 'Language tools', art: 'gnlr', d: 'The Gender-Neutral Language Recognizer checks configured terms and suggests more inclusive wording.' },
-    { k: 'Fundraising', t: 'CauseVia', art: 'causevia', d: 'CauseVia is an alumni fundraising platform for school-related initiatives, with project campaigns, general donations, and admin review workflows.' },
-    { k: 'Research', t: 'Cacao Vision and COSMOS', art: 'cacao', d: 'Cacao Vision explores CNN-based Black Pod Rot severity classification. COSMOS is a photo memory-gallery prototype; both still need validation.' },
-    { k: 'Experiments', t: 'Small ideas and personal builds', art: 'cosmo', d: 'I also make smaller experiments, from visual browser effects to ways of organising photos and memories.' }
+    { k: 'Education', t: 'Computer Science', art: 'code', d: 'I am a Computer Science student at BISU Candijay, continuing to build my knowledge through coursework and collaborative projects.' },
+    { k: 'Research', t: 'Cacao pod severity study', art: 'cacao', d: 'I am part of a thesis team studying Black Pod Rot severity classification in cacao pods, with research documentation as part of my contribution.' },
+    { k: 'Language', t: 'Gender-Neutral Language Recognizer', art: 'gnlr', d: 'I have been part of an academic group project exploring a tool for identifying gender-specific wording and suggesting neutral alternatives.' },
+    { k: 'Coursework', t: 'Food Services and Hospitality', art: 'void', d: 'A class website project focused on local food and hospitality services in Guindulman, where my recorded role is document analyst.' },
+    { k: 'Growth', t: 'Learning through collaboration', art: 'cosmo', d: 'I value clear documentation, organized information, teamwork, and the process of learning new technical skills.' }
   ];
 
-  /* ───────── render ───────── */
   function renderProjects() {
     rail = $('#rail'); if (!rail) return;
     projects.forEach(function (p) {
@@ -24,8 +21,8 @@
         '<div class="panel-info"><p class="meta mono"><span class="dot"></span>' + esc(p.statusKind) + ': ' + esc(p.status) + '</p>' +
         '<h3 class="panel-title">' + esc(p.title) + '</h3><p class="panel-desc">' + esc(p.desc) + '</p>' +
         '<ul class="tags">' + p.tech.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-        '<div class="panel-actions"><button type="button" class="cta open" data-magnet><span>Open case study</span><b aria-hidden="true">→</b></button>' +
-        (p.repo ? '<a class="link" href="' + esc(p.repo) + '" target="_blank" rel="noopener noreferrer">' + esc(p.repoLabel || 'View source') + ' ↗</a>' : '<span class="source-note mono">' + esc(p.repoLabel || 'Source is private') + '</span>') +
+        '<div class="panel-actions"><button type="button" class="cta open" data-magnet><span>Open project details</span><b aria-hidden="true">→</b></button>' +
+        (p.repo ? '<a class="link" href="' + esc(p.repo) + '" target="_blank" rel="noopener noreferrer">' + esc(p.repoLabel || 'View source') + ' ↗</a>' : '<span class="source-note mono">' + esc(p.repoLabel || 'No public link provided') + '</span>') +
         (p.demo ? '<a class="link" href="' + esc(p.demo) + '" target="_blank" rel="noopener noreferrer">Live demo ↗</a>' : '') + '</div></div>';
       rail.appendChild(a); panels.push(a);
       var media = $('.panel-media', a), cv = $('canvas', a);
@@ -35,7 +32,10 @@
     });
     var prev = $('#railPrev'), next = $('#railNext'), count = $('#railCount');
     function step(d) { var w = panels[0].getBoundingClientRect().width + 32; rail.scrollBy({ left: d * w, behavior: calm ? 'auto' : 'smooth' }); }
-    prev.addEventListener('click', function () { step(-1); }); next.addEventListener('click', function () { step(1); });
+    if (prev && next) {
+      prev.addEventListener('click', function () { step(-1); });
+      next.addEventListener('click', function () { step(1); });
+    }
     rail.addEventListener('keydown', function (e) { if (e.target !== rail) return; if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
     function update() {
       var rc = rail.getBoundingClientRect(), cx = rc.left + rc.width / 2, best = 0, bd = 1e9;
@@ -43,8 +43,11 @@
         var r = pn.getBoundingClientRect(), o = U.clamp(((r.left + r.width / 2) - cx) / (rc.width * .65), -1, 1), d = Math.abs(o);
         pn.style.setProperty('--o', o.toFixed(3)); pn.style.setProperty('--a', d.toFixed(3)); if (d < bd) { bd = d; best = i; }
       });
-      count.textContent = String(best + 1).padStart(2, '0') + ' / ' + String(panels.length).padStart(2, '0');
-      prev.disabled = rail.scrollLeft < 8; next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+      if (count) count.textContent = String(best + 1).padStart(2, '0') + ' / ' + String(panels.length).padStart(2, '0');
+      if (prev && next) {
+        prev.disabled = rail.scrollLeft < 8;
+        next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+      }
     }
     var q = false; rail.addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(function () { q = false; update(); }); } }, { passive: true });
     addEventListener('resize', update); update();
@@ -60,13 +63,6 @@
       ol.appendChild(li);
     });
   }
-  function setChapter(i) {
-    if (i < 0 || i === chapterIdx) return; chapterIdx = i; var c = CHAPTERS[i];
-    $$('#timeline .tl-item').forEach(function (b, j) { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-    chapterPrev.id = c.art; chapterView.classList.remove('swap'); void chapterView.offsetWidth; chapterView.classList.add('swap');
-    $('#chapterTitle').textContent = c.t; $('#chapterKey').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(CHAPTERS.length).padStart(2, '0') + ' · ' + c.k;
-    R.art.draw(c.art, chapterPrev.x, chapterCanvas.width, chapterCanvas.height, chapterPrev.off, chapterPrev.m);
-  }
 
   function renderToolkit() {
     var host = $('#toolkitGroups'); if (!host) return;
@@ -77,28 +73,13 @@
     });
   }
 
-  function applyGithub(G) {
-    var count = G.repos.length || cfg.fallbackRepoCount;
-    $$('[data-gh-count]').forEach(function (el) { el.textContent = count; });
-    $$('.gh-meta').forEach(function (el) { var r = G.find(el.dataset.repo); el.textContent = r ? ((r.language ? r.language + ' · ' : '') + 'Updated ' + G.date(r.updated)) : ''; });
-    var list = $('#ghList'), note = $('#ghNote'); if (!list) return; list.innerHTML = '';
-    var rows = G.repos.slice(0, 8);
-    if (G.status === 'ok' && rows.length) {
-      rows.forEach(function (r) { var li = E('li'); li.innerHTML = '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(r.name) + '</b><span>' + esc(r.description || 'No description on GitHub.') + '</span><em class="mono">' + esc((r.language || '—') + ' · ' + G.date(r.updated)) + '</em></a>'; list.appendChild(li); });
-      note.textContent = 'Public repositories, fetched from the GitHub API and cached for an hour.';
-    } else {
-      projects.forEach(function (p) { var li = E('li'); li.innerHTML = '<a href="' + esc(p.repo) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(p.title) + '</b><span>' + esc(p.desc) + '</span><em class="mono">' + esc(p.tech.join(' · ')) + '</em></a>'; list.appendChild(li); });
-      note.textContent = 'Live GitHub data is unavailable right now, so this shows the projects from this portfolio instead.';
-    }
-  }
-
   function renderContact() {
     var host = $('#contactLinks'); if (!host || !cfg.email) return;
+    if ($('[href^="mailto:"]', host)) return;
     var a = E('a', 'big-link', '<span>Email</span><b>' + esc(cfg.email) + ' ↗</b>');
     a.href = 'mailto:' + cfg.email; host.appendChild(a);
   }
 
-  /* ───────── generic reveal-on-scroll ───────── */
   function bindReveals() {
     html.classList.add('rv');
     $$('.display').forEach(function (h) { var w = U.splitWords(h); w.forEach(function (s, i) { s.style.setProperty('--i', i); }); h.classList.add('split'); });
@@ -114,50 +95,42 @@
     links.forEach(function (a) { a.addEventListener('click', function () { var id = a.getAttribute('href'); if (id && id.charAt(0) === '#') { var t = $(id); if (t) { t.setAttribute('tabindex', '-1'); setTimeout(function () { t.focus({ preventScroll: true }); }, 400); } } }); });
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { $$('.top nav a').forEach(function (a) { var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); } }); }, { rootMargin: '-45% 0px -50% 0px' }); sections.forEach(function (s) { io.observe(s); }); }
     var bar = $('.top'); addEventListener('scroll', function () { bar.classList.toggle('solid', scrollY > 40); }, { passive: true });
-    var rp = $('#replay'); if (rp) rp.addEventListener('click', function () { try { sessionStorage.setItem('rea.replay', '1'); } catch (e) {} history.replaceState(null, '', location.pathname); location.reload(); });
   }
 
-  /* ───────── case studies ───────── */
   var caseEl, lastFocus, casePrev, curOpts;
   function caseData(id) {
-    var p = projects.filter(function (x) { return x.id === id; })[0]; if (p) return { p: p, idx: projects.indexOf(p) };
-    if (id === 'identity') return { x: { id: 'identity', kind: 'identity', title: 'Developer identity', eyebrow: 'Screen · Identity', status: null,
-      problem: null, purpose: 'Computer Science student building mobile apps and web tools, with computer-vision research on the side. Most of my learning happens while turning an idea into something I can test.', build: ['Mobile applications', 'Web tools and backend integration', 'Computer-vision research'], tech: ['Python', 'Dart', 'JavaScript', 'Flutter', 'Supabase'], repo: cfg.github, repoLabel: 'Browse all repositories', current: 'Based in the Philippines.' } };
-    if (id === 'code') return { x: { id: 'code', kind: 'code', title: 'Code experiments', eyebrow: 'Screen · Experiments', status: null,
-      problem: null, purpose: 'Smaller experiments and works in progress live alongside my main apps. The code artwork here is decorative, not copied from a real project.', build: ['Browser-only visual experiments', 'Photo and memory app prototypes', 'Mobile and web projects'], tech: ['Python', 'JavaScript', 'Dart', 'Flutter', 'Git'], repo: cfg.github, repoLabel: 'Browse all repositories', current: 'Ongoing.' } };
-    return null;
+    var p = projects.filter(function (x) { return x.id === id; })[0], idx = projects.indexOf(p);
+    return p ? { p: p, idx: idx } : null;
   }
+
   function buildCase(id) {
-    var d = caseData(id), src = d.p || d.x, i = d.idx, total = projects.length, isP = !!d.p;
-    var h = '<div class="case-top"><button type="button" class="case-close" id="caseClose" data-cursor="Close"><span aria-hidden="true">←</span><b id="caseBack"></b></button><p class="mono case-count">' + (isP ? 'Case study · ' + src.index + ' / 0' + total : esc(src.eyebrow)) + '</p></div>' +
+    var d = caseData(id), src = d.p, i = d.idx, total = projects.length;
+    var h = '<div class="case-top"><button type="button" class="case-close" id="caseClose" data-cursor="Close"><span aria-hidden="true">←</span><b id="caseBack"></b></button><p class="mono case-count">Project · ' + src.index + ' / ' + String(total).padStart(2, '0') + '</p></div>' +
       '<div class="case-grid"><header class="case-head"><h2 id="caseTitle" class="case-title">' + esc(src.title) + '</h2>' +
-      (isP ? '<p class="chip-row"><span class="chip-static strong">' + esc(src.statusKind) + ': ' + esc(src.status) + '</span></p>' : '') +
-      '<p class="case-lead">' + esc(isP ? src.desc : src.purpose) + '</p></header>' +
+      '<p class="chip-row"><span class="chip-static strong">' + esc(src.statusKind) + ': ' + esc(src.status) + '</span></p>' +
+      '<p class="case-lead">' + esc(src.desc) + '</p></header>' +
       '<div class="case-media"><canvas id="caseCanvas" width="960" height="720" aria-hidden="true"></canvas></div></div>' +
       '<div class="case-cols">' +
-      (src.problem ? '<section><h3 class="mono">The problem</h3><p>' + esc(src.problem) + '</p></section>' : '') +
-      (isP ? '<section><h3 class="mono">Purpose</h3><p>' + esc(src.purpose) + '</p></section>' : '<section><h3 class="mono">About</h3><p>' + esc(src.current) + '</p></section>') +
-      '<section><h3 class="mono">Implementation</h3><ul class="bul">' + src.build.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></section>' +
-      '<section><h3 class="mono">Technologies</h3><ul class="tags">' + src.tech.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>' +
-      (isP ? '<section><h3 class="mono">Current status</h3><p>' + esc(src.current) + '</p></section>' : '') +
-      '<section><h3 class="mono">Links</h3><p class="links">' +
-      (src.repo ? '<a class="cta" href="' + esc(src.repo) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(src.repoLabel || 'View source') + '</span><b aria-hidden="true">↗</b></a>' : '<span class="chip-static">' + esc(src.repoLabel || 'Source is private') + '</span>') +
-      (src.demo ? ' <a class="link" href="' + esc(src.demo) + '" target="_blank" rel="noopener noreferrer">Live demo ↗</a>' : '') + '</p></section></div>';
-    if (isP) {
-      h += '<section class="shots"><h3 class="mono">Screenshots</h3>' + (src.shots && src.shots.length ? '<div class="shot-row">' + src.shots.map(function (s) { return '<figure><img loading="lazy" src="' + esc(s.src) + '" alt="' + esc(s.alt || src.title + ' screenshot') + '"></figure>'; }).join('') + '</div>' : '<p class="muted">No app screenshots are included here yet. The artwork above is an original illustration, not a screenshot or a claimed model result.</p>') + '</section>';
-      var pv = projects[(i + total - 1) % total], nx = projects[(i + 1) % total];
-      h += '<nav class="case-nav" aria-label="Other projects"><button type="button" data-go="' + pv.id + '"><small class="mono">Previous</small><span>' + esc(pv.title) + '</span></button><button type="button" data-go="' + nx.id + '"><small class="mono">Next</small><span>' + esc(nx.title) + '</span></button></nav>';
-    }
+      (src.problem ? '<section><h3 class="mono">The context</h3><p>' + esc(src.problem) + '</p></section>' : '') +
+      '<section><h3 class="mono">Purpose</h3><p>' + esc(src.purpose) + '</p></section>' +
+      '<section><h3 class="mono">Project details</h3><ul class="bul">' + src.build.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></section>' +
+      '<section><h3 class="mono">Project tools and focus</h3><ul class="tags">' + src.tech.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>' +
+      '<section><h3 class="mono">Current status</h3><p>' + esc(src.current) + '</p></section>' +
+      '<section><h3 class="mono">Links</h3><p class="links"><span class="chip-static">' + esc(src.repoLabel || 'No public link provided') + '</span></p></section></div>';
+    h += '<section class="shots"><h3 class="mono">Screenshots</h3><p class="muted">No project screenshots are included here yet. The artwork above is illustrative, not an application screenshot.</p></section>';
+    var pv = projects[(i + total - 1) % total], nx = projects[(i + 1) % total];
+    h += '<nav class="case-nav" aria-label="Other projects"><button type="button" data-go="' + pv.id + '"><small class="mono">Previous</small><span>' + esc(pv.title) + '</span></button><button type="button" data-go="' + nx.id + '"><small class="mono">Next</small><span>' + esc(nx.title) + '</span></button></nav>';
     return h;
   }
+
   function wireCase(id) {
     var inner = $('.case-inner', caseEl); inner.innerHTML = buildCase(id);
-    $('#caseBack').textContent = curOpts.from === 'room' ? 'Back to the screens' : 'Back to projects';
+    $('#caseBack').textContent = 'Back to projects';
     $('#caseClose').addEventListener('click', P.closeCase);
     $$('[data-go]', inner).forEach(function (b) { b.addEventListener('click', function () { var go = b.dataset.go; R.fx.unpreview(casePrev); wireCase(go); inner.scrollTop = 0; $('#caseClose').focus(); }); });
-    var cv = $('#caseCanvas'), d = caseData(id), kind = d.p ? d.p.id : d.x.kind; casePrev = R.fx.preview(cv, kind);
-    if (R.github.status !== 'idle') { var G = R.github; $$('.gh-meta', inner).forEach(function (el) { var r = G.find(el.dataset.repo); el.textContent = r ? ((r.language ? r.language + ' · ' : '') + 'Updated ' + G.date(r.updated)) : ''; }); }
+    var cv = $('#caseCanvas'), d = caseData(id); casePrev = R.fx.preview(cv, d.p.id);
   }
+
   P.openCase = function (id, opts) {
     if (!caseData(id)) return; curOpts = opts || {}; caseEl = $('#case'); lastFocus = document.activeElement;
     wireCase(id); caseEl.hidden = false; caseEl.classList.add('open'); html.classList.add('case-open'); $('.case-inner', caseEl).scrollTop = 0;
@@ -165,6 +138,7 @@
     if (!calm && caseEl.animate) caseEl.animate([{ clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)' }], { duration: 850, easing: 'cubic-bezier(.7,0,.15,1)' });
     caseEl._x = x; caseEl._y = y; setTimeout(function () { var b = $('#caseClose'); b && b.focus({ preventScroll: true }); }, calm ? 0 : 500);
   };
+
   P.closeCase = function () {
     if (!caseEl || !caseEl.classList.contains('open')) return;
     var x = caseEl._x, y = caseEl._y, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -172,6 +146,7 @@
       var cb = curOpts.onClose; if (cb) cb(); else if (curOpts.trigger && document.contains(curOpts.trigger)) curOpts.trigger.focus({ preventScroll: true }); else if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); }
     if (!calm && caseEl.animate) { var a = caseEl.animate([{ clipPath: 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }], { duration: 650, easing: 'cubic-bezier(.7,0,.15,1)', fill: 'forwards' }); a.onfinish = function () { a.cancel(); end(); }; } else end();
   };
+
   function bindCase() {
     caseEl = $('#case');
     addEventListener('keydown', function (e) {
@@ -181,35 +156,19 @@
     }, true);
   }
 
-  /* ───────── hero reveal: a deliberate sequence, not everything at once ───────── */
   P.reveal = function (opts) {
     if (revealed) return; revealed = true; opts = opts || {};
     html.classList.add('revealing');
-    var inst = opts.instant || calm, fast = opts.fast, k = fast ? .22 : 1;
-    if (inst) { html.classList.add('revealed-instant'); if (opts.instant) html.classList.remove('intro-on'); return; }
+    if (opts.instant || calm) { html.classList.add('revealed-instant'); html.classList.remove('intro-on'); return; }
     var ease = 'cubic-bezier(.16,.8,.2,1)';
-    function an(el, kf, o) { return el && el.animate ? el.animate(kf, { fill: 'both', easing: ease, duration: (o.d || 800) * k, delay: (o.delay || 0) * k }) : null; }
-    var t = 0;
-    an($('.top'), [{ transform: 'translateY(-110%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { d: 900, delay: 100 });
-    /* 1 — the name materialises letter by letter out of the haze */
-    var chars = $$('.mega .c'); chars.forEach(function (c, i) { an(c, [{ opacity: 0, transform: 'translate3d(0,.35em,-300px) rotateX(70deg) scale(1.2)', filter: 'blur(18px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { d: 1100, delay: 250 + i * 85 + Math.random() * 120 }); });
-    t = 250 + chars.length * 85 + 500;
-    an($('.hero-rule'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { d: 1200, delay: t - 600 });
-    /* 2 — role lines wipe in through masks */
-    $$('.roles li span').forEach(function (s, i) { an(s, [{ transform: 'translateY(115%)' }, { transform: 'none' }], { d: 800, delay: t + i * 150 }); }); t += 450;
-    /* 3 — the introduction, word by word */
-    $$('.lead .wd').forEach(function (w, i) { an(w, [{ opacity: 0, transform: 'translateY(.6em)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { d: 700, delay: t + i * 28 }); }); t += 350;
-    /* 4 — portrait develops, then actions and numbers */
-    an($('.portrait'), [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { d: 1400, delay: 500 });
-    an($('.portrait img'), [{ transform: 'scale(1.35)', filter: 'grayscale(1) brightness(.4)' }, { transform: 'scale(1)', filter: 'grayscale(.85) brightness(.95)' }], { d: 1800, delay: 500 });
-    $$('.hero .actions, .hero .nums, .scroll-cue, .hero .kicker').forEach(function (e, i) { an(e, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { d: 800, delay: t + 200 + i * 140 }); });
+    function an(el, keyframes, o) { return el && el.animate ? el.animate(keyframes, { fill: 'both', easing: ease, duration: o.d || 800, delay: o.delay || 0 }) : null; }
+    $$('.mega .c').forEach(function (c, i) { an(c, [{ opacity: 0, transform: 'translate3d(0,.35em,-300px) rotateX(70deg) scale(1.2)', filter: 'blur(18px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { d: 1100, delay: 250 + i * 35 }); });
   };
 
-  /* ───────── init ───────── */
   P.init = function () {
-    var h1 = $('.mega'); $$('.mega .line').forEach(function (l) { U.splitChars(l); l.removeAttribute('aria-label'); l.setAttribute('aria-hidden', 'true'); });
-    if (h1) h1.setAttribute('aria-label', 'Rea Amparo');
+    var h1 = $('.mega');
+    $$('.mega .line').forEach(function (l) { U.splitChars(l); l.removeAttribute('aria-label'); l.setAttribute('aria-hidden', 'true'); });
+    if (h1) h1.setAttribute('aria-label', cfg.name || 'Chelsea Kate Casing');
     renderProjects(); renderTimeline(); renderToolkit(); renderContact(); bindReveals(); bindNav(); bindCase();
-    /* No intro or cursor effects: keep navigation and content immediate. */
   };
 })();
