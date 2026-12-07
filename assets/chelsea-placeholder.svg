@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 700" role="img" aria-labelledby="title desc">
+<title id="title">Chelsea Kate Casing portrait placeholder</title>
+<desc id="desc">A dark abstract portrait placeholder with the initials C C.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#28233b"/><stop offset="1" stop-color="#11131a"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#caa46a" stop-opacity=".42"/><stop offset="1" stop-color="#caa46a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="560" height="700" fill="url(#bg)"/>
+<circle cx="280" cy="260" r="265" fill="url(#glow)"/>
+<circle cx="280" cy="260" r="105" fill="none" stroke="#caa46a" stroke-opacity=".6" stroke-width="1.5"/>
+<path d="M95 610c24-145 91-217 185-217s161 72 185 217" fill="none" stroke="#caa46a" stroke-opacity=".35" stroke-width="2"/>
+<text x="280" y="285" text-anchor="middle" fill="#f1e9da" font-family="Georgia,serif" font-size="76" letter-spacing="3">CC</text>
+<text x="280" y="660" text-anchor="middle" fill="#c7bda9" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">ADD YOUR PORTRAIT</text>
+</svg>
