@@ -4,7 +4,7 @@ REA.config = {
   github: '',
   githubProfileUrl: '',
   githubUser: '',
-  email: 'chelseakatecasing@gmail.com',
+  email: '',
   fallbackRepoCount: 0
 };
 
