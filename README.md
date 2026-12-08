@@ -2,11 +2,11 @@
 
 A personal portfolio website for Chelsea Kate Casing, built with HTML, CSS, and vanilla JavaScript. It presents her academic background, skills and interests, and selected collaborative projects.
 
-**[Open the portfolio](https://msreaamparo-wq.github.io/Portfolio/)**
+**[Open the live portfolio](https://chelsea-kate-casing-portfolio.vercel.app/)**
 
 ## Portfolio sections
 
-- Introduction and personal profile
+- Introduction and profile photo
 - About and educational background
 - Skills and areas of interest
 - Academic and collaborative projects
@@ -20,7 +20,7 @@ A personal portfolio website for Chelsea Kate Casing, built with HTML, CSS, and 
 | Gender-Neutral Language Recognizer | Academic group project exploring gender-specific wording and neutral alternatives | Group project |
 | Food Services and Hospitality Website | Class website project focused on local services in Guindulman | Coursework |
 
-Project descriptions refer to group and academic work. They do not claim that every technical task was completed individually. The project artwork is illustrative rather than an application screenshot.
+Project descriptions refer to group and academic work. They do not claim that every technical task was completed individually. Project artwork is illustrative rather than an application screenshot.
 
 ## Run locally
 
@@ -32,8 +32,12 @@ python -m http.server 8080
 
 Open http://localhost:8080. The typefaces and visual effects load from external CDNs, so an internet connection is needed for the full visual experience.
 
-Edit `REA.projects` and `REA.toolkit` in `js/config.js` to update project details and skills. Replace `assets/chelsea-placeholder.svg` with a genuine profile photo when available, and update the image reference in `index.html`.
+Edit `REA.projects` and `REA.toolkit` in `js/config.js` to update project details and skills. The profile photo is hosted at the image URL supplied for this portfolio.
 
 ## Publishing
 
-The repository uses its existing GitHub Pages setup. Changes pushed to `main` will publish according to that configuration.
+The portfolio is deployed as a static site on Vercel:
+
+**https://chelsea-kate-casing-portfolio.vercel.app/**
+
+The current production deployment was uploaded from the repository's `main` branch. Git-based automatic deployments are not connected yet. To enable automatic publishing after future pushes, connect this repository in the Vercel project's **Settings → Git**.
