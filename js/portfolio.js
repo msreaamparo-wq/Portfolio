@@ -21,7 +21,7 @@
         '<div class="panel-info"><p class="meta mono"><span class="dot"></span>' + esc(p.statusKind) + ': ' + esc(p.status) + '</p>' +
         '<h3 class="panel-title">' + esc(p.title) + '</h3><p class="panel-desc">' + esc(p.desc) + '</p>' +
         '<ul class="tags">' + p.tech.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-        '<div class="panel-actions"><button type="button" class="cta open" data-magnet><span>Open project details</span><b aria-hidden="true">→</b></button>' +
+        '<div class="panel-actions"><button type="button" class="cta open"><span>Read project details</span><b aria-hidden="true">↗</b></button>' +
         (p.repo ? '<a class="link" href="' + esc(p.repo) + '" target="_blank" rel="noopener noreferrer">' + esc(p.repoLabel || 'View source') + ' ↗</a>' : '<span class="source-note mono">' + esc(p.repoLabel || 'No public link provided') + '</span>') +
         (p.demo ? '<a class="link" href="' + esc(p.demo) + '" target="_blank" rel="noopener noreferrer">Live demo ↗</a>' : '') + '</div></div>';
       rail.appendChild(a); panels.push(a);
@@ -128,19 +128,30 @@
   }
 
   P.openCase = function (id, opts) {
-    if (!caseData(id)) return; curOpts = opts || {}; caseEl = $('#case'); lastFocus = document.activeElement;
-    wireCase(id); caseEl.hidden = false; caseEl.classList.add('open'); html.classList.add('case-open'); $('.case-inner', caseEl).scrollTop = 0;
-    var x = curOpts.x != null ? curOpts.x : innerWidth / 2, y = curOpts.y != null ? curOpts.y : innerHeight / 2, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    if (!calm && caseEl.animate) caseEl.animate([{ clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)' }], { duration: 850, easing: 'cubic-bezier(.7,0,.15,1)' });
-    caseEl._x = x; caseEl._y = y; setTimeout(function () { var b = $('#caseClose'); b && b.focus({ preventScroll: true }); }, calm ? 0 : 500);
+    if (!caseData(id)) return;
+    curOpts = opts || {};
+    caseEl = $('#case');
+    lastFocus = document.activeElement;
+    wireCase(id);
+    caseEl.hidden = false;
+    caseEl.classList.add('open');
+    html.classList.add('case-open');
+    $('.case-inner', caseEl).scrollTop = 0;
+    var closeButton = $('#caseClose');
+    if (closeButton) closeButton.focus({ preventScroll: true });
   };
 
   P.closeCase = function () {
     if (!caseEl || !caseEl.classList.contains('open')) return;
-    var x = caseEl._x, y = caseEl._y, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    function end() { caseEl.classList.remove('open'); caseEl.hidden = true; html.classList.remove('case-open'); R.fx.unpreview(casePrev); casePrev = null;
-      var cb = curOpts.onClose; if (cb) cb(); else if (curOpts.trigger && document.contains(curOpts.trigger)) curOpts.trigger.focus({ preventScroll: true }); else if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); }
-    if (!calm && caseEl.animate) { var a = caseEl.animate([{ clipPath: 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }], { duration: 650, easing: 'cubic-bezier(.7,0,.15,1)', fill: 'forwards' }); a.onfinish = function () { a.cancel(); end(); }; } else end();
+    caseEl.classList.remove('open');
+    caseEl.hidden = true;
+    html.classList.remove('case-open');
+    R.fx.unpreview(casePrev);
+    casePrev = null;
+    var cb = curOpts && curOpts.onClose;
+    if (cb) cb();
+    else if (curOpts && curOpts.trigger && document.contains(curOpts.trigger)) curOpts.trigger.focus({ preventScroll: true });
+    else if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   };
 
   function bindCase() {
