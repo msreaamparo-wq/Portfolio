@@ -1,10 +1,10 @@
-# Chelsea Kate Casing — Interactive Portfolio
+# Chelsea Kate Casing — Personal Portfolio
 
-A responsive personal portfolio for Chelsea Kate Casing, a third-year BS Computer Science student at Bohol Island State University – Candijay Campus.
+A responsive portfolio for Chelsea Kate Casing, a third-year BS Computer Science student at Bohol Island State University – Candijay Campus.
 
 **[Visit the live portfolio](https://chelsea-kate-casing-portfolio.vercel.app/)**
 
-## Portfolio sections
+## Sections
 
 - Introduction and profile photo
 - Selected academic and collaborative projects
@@ -12,10 +12,6 @@ A responsive personal portfolio for Chelsea Kate Casing, a third-year BS Compute
 - Educational background
 - Skills and interests
 - Contact information
-
-## Interaction details
-
-The portfolio includes animated canvas previews for projects, pointer-following light on project artwork, subtle 3D hover tilt on desktop project cards, hover states for navigation and buttons, and responsive layouts for smaller screens. Motion is reduced when the visitor has enabled the operating system's reduced-motion preference.
 
 ## Featured projects
 
@@ -27,9 +23,11 @@ The portfolio includes animated canvas previews for projects, pointer-following 
 
 Project descriptions refer to group and academic work. They do not claim that every technical task was completed individually. Project artwork is illustrative, not an application screenshot.
 
-## Design and technology
+## Design and interaction
 
-The site uses a dark violet studio theme with cyan accents, expressive typography, and restrained hover interactions. It is built with semantic HTML, CSS, and vanilla JavaScript. No build step or package installation is required.
+The site uses a warm paper-and-ink palette with a restrained red accent, editorial typography, open project rows, and small hover details. Project previews are drawn on canvas. Hover interactions are intentionally subtle: preview images move slightly, project rows respond to the pointer, and links, timeline entries, and skill tags change on hover.
+
+It is built with semantic HTML, CSS, and vanilla JavaScript. No build step or package installation is required.
 
 ## Run locally
 
@@ -39,7 +37,7 @@ python -m http.server 8080
 
 Open http://localhost:8080. Google Fonts are loaded from the web; the website itself does not require a JavaScript framework or package manager.
 
-Project descriptions and skills are maintained in `js/config.js`. Project artwork is in `js/art.js`, with UI behavior in `js/portfolio.js`, `js/effects.js`, and `js/main.js`.
+Project descriptions and skills are maintained in `js/config.js`. Project artwork is in `js/art.js`, with UI behavior in `js/portfolio.js` and `js/effects.js`.
 
 ## Publishing
 
