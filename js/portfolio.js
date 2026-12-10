@@ -83,7 +83,7 @@
   function bindReveals() {
     /* Keep authored heading markup intact; the refreshed layout uses no text-splitting animation. */
     html.classList.add('rv');
-    $('[data-reveal],.display').forEach(function (el) { el.classList.add('in'); });
+    $$('[data-reveal],.display').forEach(function (el) { el.classList.add('in'); });
   }
 
   function bindNav() {
