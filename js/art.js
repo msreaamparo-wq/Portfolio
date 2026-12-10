@@ -121,17 +121,72 @@
     sans(c, h * .085); c.fillStyle = IV; c.fillText('Our Little Archive', w * .06, h * .13);
   };
 
-  /* ── Void Experience: simulated terminal + glitch ── */
-  var voidLines = ['> boot sequence (simulated)', '> rendering visual effect', '> no device access', '> no user data read', '> browser only', '> 0x00 ... 0x7F', '> signal drift detected', '> this is theatre'];
-  art.void = function (c, w, h, t, m) {
-    c.fillStyle = '#050505'; c.fillRect(0, 0, w, h);
-    mono(c, h * .062, 500); var n = 10, base = (t * 2.2) | 0;
-    for (var i = 0; i < n; i++) { var ln = voidLines[(base + i) % voidLines.length]; c.fillStyle = i === n - 1 ? RUST : 'rgba(236,228,212,' + (.18 + i * .07) + ')'; c.fillText(ln, w * .06, h * .12 + i * h * .085); }
-    var gl = (Math.sin(t * 7) > .86) || (m && m.hover);
-    if (gl) { var r = rnd((t * 12) | 0); for (var k = 0; k < 6; k++) { var yy = r() * h, hh = 6 + r() * 24, dx = (r() - .5) * 60; c.fillStyle = k % 2 ? 'rgba(196,69,45,.5)' : 'rgba(236,228,212,.28)'; c.fillRect(Math.max(0, dx), yy, w - 40, hh * .5); } }
-    sans(c, h * .24); c.fillStyle = IV; c.save(); c.translate(w * .55, h * .62); if (gl) c.translate((Math.random() - .5) * 8, 0); c.fillText('VOID', 0, 0); c.globalCompositeOperation = 'screen'; c.fillStyle = 'rgba(196,69,45,.5)'; c.fillText('VOID', gl ? 5 : 2, gl ? -3 : 0); c.restore();
-    c.globalCompositeOperation = 'source-over';
-    if (((t * 2) | 0) % 2) { c.fillStyle = RUST; c.fillRect(w * .06 + 3, h * .12 + n * h * .085, h * .035, h * .05); }
+  /* ── Food Services and Hospitality: local guide artwork ── */
+  art.hospitality = function (c, w, h, t, m) {
+    var bg = c.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#101722');
+    bg.addColorStop(1, '#090b10');
+    c.fillStyle = bg;
+    c.fillRect(0, 0, w, h);
+
+    c.strokeStyle = 'rgba(236,228,212,.07)';
+    c.lineWidth = 1;
+    for (var gx = w * .06; gx < w; gx += w * .09) {
+      c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx, h); c.stroke();
+    }
+    for (var gy = h * .12; gy < h; gy += h * .14) {
+      c.beginPath(); c.moveTo(0, gy); c.lineTo(w, gy); c.stroke();
+    }
+
+    mono(c, h * .043, 600);
+    c.fillStyle = AMB;
+    c.fillText('GUINDULMAN  /  LOCAL GUIDE', w * .07, h * .13);
+
+    sans(c, h * .105, 700);
+    c.fillStyle = IV;
+    c.fillText('FOOD &', w * .07, h * .40);
+    c.fillStyle = AMB;
+    c.fillText('HOSPITALITY', w * .07, h * .54);
+
+    c.strokeStyle = 'rgba(236,228,212,.28)';
+    c.beginPath(); c.moveTo(w * .07, h * .63); c.lineTo(w * .47, h * .63); c.stroke();
+    mono(c, h * .038, 500);
+    c.fillStyle = 'rgba(236,228,212,.68)';
+    c.fillText('PLACES TO EAT  ·  PLACES TO STAY', w * .07, h * .73);
+    c.fillStyle = 'rgba(236,228,212,.42)';
+    c.fillText('A CLASS WEBSITE PROJECT', w * .07, h * .86);
+
+    var cx = w * .76 + (m ? (m.x - .5) * 7 : 0);
+    var cy = h * .53 + (m ? (m.y - .5) * 5 : 0);
+    var r = Math.min(w, h) * .245;
+    c.fillStyle = '#171f2b';
+    c.fillRect(cx - r * 1.12, cy - r * 1.18, r * 2.24, r * 2.35);
+
+    c.strokeStyle = 'rgba(216,155,60,.8)';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(cx - r * .82, cy + r * .88);
+    c.lineTo(cx - r * .82, cy - r * .05);
+    c.quadraticCurveTo(cx - r * .82, cy - r * .95, cx, cy - r * .95);
+    c.quadraticCurveTo(cx + r * .82, cy - r * .95, cx + r * .82, cy - r * .05);
+    c.lineTo(cx + r * .82, cy + r * .88);
+    c.stroke();
+
+    c.fillStyle = '#d9c7aa';
+    c.fillRect(cx - r * .57, cy + r * .05, r * 1.14, r * .72);
+    c.fillStyle = '#9b6548';
+    c.fillRect(cx - r * .63, cy - r * .04, r * 1.26, r * .13);
+    c.fillStyle = '#253142';
+    c.fillRect(cx - r * .43, cy + r * .17, r * .27, r * .25);
+    c.fillRect(cx + r * .16, cy + r * .17, r * .27, r * .25);
+    c.fillStyle = '#6b3940';
+    c.fillRect(cx - r * .13, cy + r * .40, r * .26, r * .37);
+    c.fillStyle = AMB;
+    c.fillRect(cx - r * .95, cy + r * .91, r * 1.9, 3);
+
+    mono(c, h * .035, 500);
+    c.fillStyle = 'rgba(236,228,212,.58)';
+    c.fillText('DINING  ·  ACCOMMODATION  ·  SERVICES', w * .53, h * .94);
   };
 
   /* ── Developer identity ── */
