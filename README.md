@@ -1,15 +1,16 @@
 # Chelsea Kate Casing — Personal Portfolio
 
-A personal portfolio website for Chelsea Kate Casing, built with HTML, CSS, and vanilla JavaScript. It presents her academic background, skills and interests, and selected collaborative projects.
+A responsive personal portfolio for Chelsea Kate Casing, a third-year BS Computer Science student at Bohol Island State University – Candijay Campus.
 
-**[Open the live portfolio](https://chelsea-kate-casing-portfolio.vercel.app/)**
+**[Visit the live portfolio](https://chelsea-kate-casing-portfolio.vercel.app/)**
 
-## Portfolio sections
+## What's included
 
 - Introduction and profile photo
-- About and educational background
+- Selected academic and collaborative projects
+- About section and project experience
+- Educational background
 - Skills and areas of interest
-- Academic and collaborative projects
 - Contact information
 
 ## Featured projects
@@ -20,24 +21,26 @@ A personal portfolio website for Chelsea Kate Casing, built with HTML, CSS, and 
 | Gender-Neutral Language Recognizer | Academic group project exploring gender-specific wording and neutral alternatives | Group project |
 | Food Services and Hospitality Website | Class website project focused on local services in Guindulman | Coursework |
 
-Project descriptions refer to group and academic work. They do not claim that every technical task was completed individually. Project artwork is illustrative rather than an application screenshot.
+Project descriptions refer to group and academic work. They do not claim that every technical task was completed individually. Project artwork is illustrative, not an application screenshot.
+
+## Design and technology
+
+The portfolio uses a cobalt-blue and soft-neutral visual identity, editorial typography, and a responsive layout. It is built with semantic HTML, CSS, and vanilla JavaScript. No build step or package installation is required.
 
 ## Run locally
-
-No build step or package installation is required:
 
 ```bash
 python -m http.server 8080
 ```
 
-Open http://localhost:8080. The typefaces and visual effects load from external CDNs, so an internet connection is needed for the full visual experience.
+Open http://localhost:8080. Google Fonts are loaded from the web; the site itself does not require a JavaScript framework or package manager.
 
-Edit `REA.projects` and `REA.toolkit` in `js/config.js` to update project details and skills. The profile photo is hosted at the image URL supplied for this portfolio.
+Project details and skills are maintained in `js/config.js`. The project preview artwork is in `js/art.js`, with shared UI behavior in `js/portfolio.js` and `js/effects.js`.
 
 ## Publishing
 
-The portfolio is deployed as a static site on Vercel:
+The repository's `main` branch is the source for the portfolio. The current Vercel project is:
 
 **https://chelsea-kate-casing-portfolio.vercel.app/**
 
-The current production deployment was uploaded from the repository's `main` branch. Git-based automatic deployments are not connected yet. To enable automatic publishing after future pushes, connect this repository in the Vercel project's **Settings → Git**.
+Automatic Git-based deployments are not connected to this Vercel project yet. Until that integration is enabled, publish updated repository files through a Vercel deployment.
