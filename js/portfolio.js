@@ -8,7 +8,7 @@
     { k: 'Education', t: 'Computer Science', art: 'code', d: 'I am a Computer Science student at BISU Candijay, continuing to build my knowledge through coursework and collaborative projects.' },
     { k: 'Research', t: 'Cacao pod severity study', art: 'cacao', d: 'I am part of a thesis team studying Black Pod Rot severity classification in cacao pods, with research documentation as part of my contribution.' },
     { k: 'Language', t: 'Gender-Neutral Language Recognizer', art: 'gnlr', d: 'I have been part of an academic group project exploring a tool for identifying gender-specific wording and suggesting neutral alternatives.' },
-    { k: 'Coursework', t: 'Food Services and Hospitality', art: 'void', d: 'A class website project focused on local food and hospitality services in Guindulman, where my recorded role is document analyst.' },
+    { k: 'Coursework', t: 'Food Services and Hospitality', art: 'hospitality', d: 'A class website project focused on local food and hospitality services in Guindulman, where my recorded role is document analyst.' },
     { k: 'Growth', t: 'Learning through collaboration', art: 'cosmo', d: 'I value clear documentation, organized information, teamwork, and the process of learning new technical skills.' }
   ];
 
@@ -81,13 +81,9 @@
   }
 
   function bindReveals() {
+    /* Keep authored heading markup intact; the refreshed layout uses no text-splitting animation. */
     html.classList.add('rv');
-    $$('.display').forEach(function (h) { var w = U.splitWords(h); w.forEach(function (s, i) { s.style.setProperty('--i', i); }); h.classList.add('split'); });
-    $$('.statement').forEach(function (s) { U.splitWords(s); });
-    var els = $$('[data-reveal],.display');
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(function (e) { io.observe(e); });
+    $('[data-reveal],.display').forEach(function (el) { el.classList.add('in'); });
   }
 
   function bindNav() {
@@ -167,7 +163,6 @@
 
   P.init = function () {
     var h1 = $('.mega');
-    $$('.mega .line').forEach(function (l) { U.splitChars(l); l.removeAttribute('aria-label'); l.setAttribute('aria-hidden', 'true'); });
     if (h1) h1.setAttribute('aria-label', cfg.name || 'Chelsea Kate Casing');
     renderProjects(); renderTimeline(); renderToolkit(); renderContact(); bindReveals(); bindNav(); bindCase();
   };
