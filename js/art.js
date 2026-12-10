@@ -142,7 +142,7 @@
     c.fillStyle = AMB;
     c.fillText('GUINDULMAN  /  LOCAL GUIDE', w * .07, h * .13);
 
-    sans(c, h * .105, 700);
+    sans(c, h * .095, 700);
     c.fillStyle = IV;
     c.fillText('FOOD &', w * .07, h * .40);
     c.fillStyle = AMB;
