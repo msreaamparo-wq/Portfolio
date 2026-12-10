@@ -58,7 +58,7 @@ REA.projects = [
     shots: []
   },
   {
-    id: 'void',
+    id: 'hospitality',
     index: '03',
     title: 'Food Services and Hospitality Website',
     status: 'Class group assignment',
